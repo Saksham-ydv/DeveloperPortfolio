@@ -1,39 +1,72 @@
-# API Summary
+# API Interaction Summary
 
-This part uses two public REST APIs to practise sending GET requests and working with JSON.
+This part of the capstone uses two public REST APIs and JSON data.
 
-## 1. GitHub Users API
+## 1. What is a REST API?
 
-Endpoint: `https://api.github.com/users/Saksham-ydv`
+A REST API lets one application request or send information to another application over HTTP. It commonly uses URLs to identify resources and returns data in formats such as JSON.
 
-Fields used in the terminal summary:
-- `login` — GitHub username
-- `name` — public display name, if set
-- `public_repos` — public repository count
-- `followers` — follower count
-- `html_url` — profile link
+## 2. GitHub profile API
 
-## 2. JSONPlaceholder Posts API
+The GitHub Users API provides public information about a GitHub account.
 
-Endpoint: `https://jsonplaceholder.typicode.com/posts?_limit=10`
+Endpoint:
 
-The script requests ten sample posts and saves the JSON response to `API/sample_posts.json`. The tracked file in this repository contains a small example response; running the script refreshes it with ten records.
-
-## Run the collector
-
-From the repository root:
-
-```bash
-python3 API/fetch_api_data.py
+```text
+https://api.github.com/users/Saksham-ydv
 ```
 
-The script uses Python's built-in `urllib` and `json` modules. No extra package is required.
+Fetch and save the response from the repository root:
 
-## Common HTTP status codes
+```bash
+curl https://api.github.com/users/Saksham-ydv > API/github_profile.json
+```
 
-- **200** — request completed successfully.
-- **404** — requested resource was not found.
-- **403** — request may have been rate limited or denied.
-- **5xx** — server-side error.
+Extract the four fields required by the assignment:
 
-A network connection is required. The live GitHub profile response is saved to `API/github_profile.json`, which is ignored by Git so the generated personal snapshot is not committed automatically.
+```bash
+cat API/github_profile.json | jq '{name:.name, repos:.public_repos, followers:.followers, joined:.created_at}'
+```
+
+- `name:.name` displays the public name.
+- `repos:.public_repos` displays the number of public repositories.
+- `followers:.followers` displays the follower count.
+- `joined:.created_at` displays the account creation timestamp.
+
+## 3. JSONPlaceholder posts API
+
+Fetch all sample posts and save the response:
+
+```bash
+curl https://jsonplaceholder.typicode.com/posts > API/sample_posts.json
+```
+
+Count the posts in the response:
+
+```bash
+cat API/sample_posts.json | jq length
+```
+
+## 4. HTTP status codes
+
+- **200 OK:** the request completed successfully.
+- **404 Not Found:** the requested resource or URL was not found.
+
+Record the status codes actually observed during your own requests. A successful response normally returns HTTP 200.
+
+## 5. Tools used
+
+- `curl` sends HTTP requests and saves the response.
+- `jq` reads JSON and selects or counts values.
+- The output files are `github_profile.json` and `sample_posts.json`.
+
+## 6. Run the commands
+
+Run these commands from the root of the repository. On Ubuntu, install the required tools if needed:
+
+```bash
+sudo apt update
+sudo apt install curl jq -y
+```
+
+Do not submit placeholder or shortened API responses as the final evidence. Run the commands and commit the actual JSON files.
