@@ -5,4 +5,3 @@ __pycache__/
 Thumbs.db
 *.zip
 backup/
-API/github_profile.json
