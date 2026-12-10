@@ -28,7 +28,7 @@ def save_json(path, data):
 def main():
     try:
         profile = get_json(f"https://api.github.com/users/{USERNAME}")
-        posts = get_json("https://jsonplaceholder.typicode.com/posts?_limit=10")
+        posts = get_json("https://jsonplaceholder.typicode.com/posts")
     except HTTPError as error:
         print(f"API returned HTTP {error.code}.")
         sys.exit(1)
