@@ -1,0 +1,1 @@
+System report output will be added after running bash ShellScripts/sysinfo.sh on the student's own computer.
