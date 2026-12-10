@@ -18,7 +18,7 @@ if command -v lscpu >/dev/null 2>&1; then
     cpu_model=$(lscpu | awk -F: '/^Model name:/ {sub(/^[ \t]+/, "", $2); print $2; exit}')
     cpu_cores=$(lscpu | awk -F: '/^CPU\(s\):/ {sub(/^[ \t]+/, "", $2); print $2; exit}')
     echo "CPU Model: ${cpu_model:-Not available}"
-    echo "Number of CPU threads: ${cpu_cores:-Not available}"
+    echo "Number of CPU cores: ${cpu_cores:-Not available}"
 else
     echo "CPU information: lscpu command not found"
 fi
