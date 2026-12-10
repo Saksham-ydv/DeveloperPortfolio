@@ -1,45 +1,55 @@
 #!/usr/bin/env python3
-"""Fetch public GitHub profile information using Python's standard library."""
+"""Collect public GitHub profile data and sample posts from JSONPlaceholder."""
 import json
 import sys
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
 USERNAME = "Saksham-ydv"
-API_URL = f"https://api.github.com/users/{USERNAME}"
 
 
-def main():
+def get_json(url):
     request = Request(
-        API_URL,
+        url,
         headers={
-            "Accept": "application/vnd.github+json",
+            "Accept": "application/json",
             "User-Agent": "CS-Fundamentals-Capstone",
         },
     )
+    with urlopen(request, timeout=15) as response:
+        return json.load(response)
 
+
+def save_json(path, data):
+    with open(path, "w", encoding="utf-8") as file:
+        json.dump(data, file, indent=2)
+
+
+def main():
     try:
-        with urlopen(request, timeout=15) as response:
-            data = json.load(response)
+        profile = get_json(f"https://api.github.com/users/{USERNAME}")
+        posts = get_json("https://jsonplaceholder.typicode.com/posts?_limit=10")
     except HTTPError as error:
-        print(f"GitHub API returned HTTP {error.code}.")
+        print(f"API returned HTTP {error.code}.")
         sys.exit(1)
     except URLError as error:
-        print(f"Could not connect to GitHub: {error.reason}")
+        print(f"Could not connect to an API: {error.reason}")
         sys.exit(1)
+    except TimeoutError:
+        print("The API request timed out.")
+        sys.exit(1)
+
+    save_json("API/github_profile.json", profile)
+    save_json("API/sample_posts.json", posts)
 
     print("GitHub profile summary")
     print("----------------------")
-    print(f"Username: {data.get('login', 'Not available')}")
-    print(f"Name: {data.get('name') or 'Not provided'}")
-    print(f"Public repositories: {data.get('public_repos', 0)}")
-    print(f"Followers: {data.get('followers', 0)}")
-    print(f"Profile: {data.get('html_url', '')}")
-
-    with open("API/github_profile.json", "w", encoding="utf-8") as file:
-        json.dump(data, file, indent=2)
-
-    print("\nRaw response saved to API/github_profile.json")
+    print(f"Username: {profile.get('login', 'Not available')}")
+    print(f"Name: {profile.get('name') or 'Not provided'}")
+    print(f"Public repositories: {profile.get('public_repos', 0)}")
+    print(f"Followers: {profile.get('followers', 0)}")
+    print(f"Profile: {profile.get('html_url', '')}")
+    print(f"\nSaved {len(posts)} sample posts to API/sample_posts.json")
 
 
 if __name__ == "__main__":
