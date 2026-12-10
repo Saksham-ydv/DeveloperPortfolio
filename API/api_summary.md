@@ -1,26 +1,39 @@
-# GitHub API Summary
+# API Summary
 
-The GitHub Users API provides public information about a GitHub account.
+This part uses two public REST APIs to practise sending GET requests and working with JSON.
 
-## Endpoint
+## 1. GitHub Users API
 
-`https://api.github.com/users/Saksham-ydv`
+Endpoint: `https://api.github.com/users/Saksham-ydv`
 
-The Python script sends an HTTP GET request and asks for a JSON response. It uses Python's built-in `urllib` and `json` modules, so no third-party package is needed.
+Fields used in the terminal summary:
+- `login` — GitHub username
+- `name` — public display name, if set
+- `public_repos` — public repository count
+- `followers` — follower count
+- `html_url` — profile link
 
-## Response fields used
+## 2. JSONPlaceholder Posts API
 
-- `login`: account username
-- `name`: public display name, when set
-- `public_repos`: number of public repositories
-- `followers`: follower count
-- `html_url`: profile page
+Endpoint: `https://jsonplaceholder.typicode.com/posts?_limit=10`
 
-## Common status codes
+The script requests ten sample posts and saves the JSON response to `API/sample_posts.json`. The tracked file in this repository contains a small example response; running the script refreshes it with ten records.
 
-- **200** – request completed successfully.
-- **404** – the requested user was not found.
-- **403** – the API rate limit may have been reached.
-- **5xx** – a server-side error occurred.
+## Run the collector
 
-Run `python3 API/fetch_api_data.py` from the repository root. The script writes the live response to `API/github_profile.json`. The generated response is excluded from Git by `.gitignore`.
+From the repository root:
+
+```bash
+python3 API/fetch_api_data.py
+```
+
+The script uses Python's built-in `urllib` and `json` modules. No extra package is required.
+
+## Common HTTP status codes
+
+- **200** — request completed successfully.
+- **404** — requested resource was not found.
+- **403** — request may have been rate limited or denied.
+- **5xx** — server-side error.
+
+A network connection is required. The live GitHub profile response is saved to `API/github_profile.json`, which is ignored by Git so the generated personal snapshot is not committed automatically.
