@@ -6,4 +6,3 @@ Thumbs.db
 *.zip
 backup/
 API/github_profile.json
-API/sample_posts.json
