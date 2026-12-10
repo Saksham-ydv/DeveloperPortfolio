@@ -1,0 +1,1 @@
+Linux command output will be added after running the required commands on the student's own Linux system. Do not use invented system information. Capture the real terminal output and paste it here.
