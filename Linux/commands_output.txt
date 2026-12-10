@@ -1,1 +1,19 @@
-Linux command output will be added after running the required commands on the student's own Linux system. Do not use invented system information. Capture the real terminal output and paste it here.
+LINUX COMMAND OUTPUT — TO BE COLLECTED ON YOUR OWN COMPUTER
+
+Run these commands from your Linux terminal in the repository root and save their real output here. Do not submit this instruction text as the final command evidence.
+
+{
+  echo "===== ls -la ~ ====="
+  ls -la ~
+  echo
+  echo "===== ps aux | head -10 ====="
+  ps aux | head -10
+  echo
+  echo "===== df -h ====="
+  df -h
+  echo
+  echo "===== free -h ====="
+  free -h
+} > Linux/commands_output.txt
+
+After running the block, open this file and check that it contains the actual output from your machine.
