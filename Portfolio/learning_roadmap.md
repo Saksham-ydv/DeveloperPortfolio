@@ -1,29 +1,37 @@
 # Learning Roadmap
 
-## Current focus
+## Semester 1 — Current semester
 
-I am a first-semester B.Tech Computer Science and Engineering student. My immediate goal is to strengthen programming and computer science fundamentals through regular practice and small projects.
+**Focus:** Build a foundation in programming and computer science.
 
-## Semester 1
+- Practise Python basics, variables, conditions, loops, functions and problem solving.
+- Learn basic Linux terminal commands and file operations.
+- Use Git and GitHub for repositories, commits and documentation.
+- Practise HTML and CSS fundamentals.
+- Complete the CS Fundamentals capstone, including Linux commands, Bash scripts, API requests and a portfolio page.
 
-- Practise Python basics, problem solving and debugging.
-- Learn Linux terminal commands and basic file operations.
-- Understand Git, GitHub repositories, commits and README files.
-- Build simple pages using HTML and CSS.
-- Complete and document the CS Fundamentals capstone.
+**Tools used:** Python 3, Linux terminal/Bash, Git, GitHub, HTML and CSS.
 
-## Semester 2
+**Milestone:** Complete and explain the Beginner Developer Ecosystem Portfolio.
 
-- Continue programming practice and start data structures.
-- Learn SQL and database fundamentals.
-- Improve HTML, CSS and JavaScript.
-- Build one small project that combines the topics studied.
+## Semester 2 — Next steps
 
-## Later semesters
+- Study data structures and practise implementing them.
+- Learn database fundamentals and SQL.
+- Improve HTML and CSS and begin JavaScript.
+- Build a small project that uses a database or a simple API.
+- Continue using Git branches and meaningful commits.
 
-- Explore areas of computer science through coursework and projects.
-- Choose a specialisation after learning more about the available fields.
-- Maintain a portfolio of projects with clear documentation.
-- Practise explaining project decisions and demonstrating working code.
+**Certification plan:** Prepare for the freeCodeCamp Responsive Web Design Certification and aim to complete it before the end of Semester 2.
 
-Update this roadmap at the end of each semester based on what I have actually studied and built.
+## Semester 3 onwards — Specialisation
+
+**Chosen track: To be confirmed before final submission.**
+
+The capstone asks me to choose one track: Full-Stack, Data Science, Cybersecurity or DevOps. I will select the track based on the subjects I enjoy and the projects I complete during Semesters 1 and 2.
+
+After choosing, I will add semester-wise topics, practical projects and a relevant certification for that track.
+
+## Review
+
+I will update this roadmap at the end of each semester with the skills I have actually learned and the projects I have completed.
