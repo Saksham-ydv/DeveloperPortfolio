@@ -21,28 +21,34 @@ This repository contains my first-semester CS Fundamentals capstone work. It is 
 
 ```text
 DeveloperPortfolio/
-├── Linux/
-├── ShellScripts/
-├── API/
-├── Portfolio/
-├── Screenshots/
+├── Linux/          System profile, command output and binary notes
+├── ShellScripts/   System report, backup utility and smoke test
+├── API/            Python API collector, JSON responses and API notes
+├── Portfolio/      Learning roadmap and submission checklist
+├── Screenshots/    Instructions for adding genuine evidence
 ├── .gitignore
 ├── README.md
 └── index.html
 ```
 
-## Before submission
+## Run the scripts
 
-Some evidence depends on the computer used for the practical work. I will add my own command output, screenshots, API response files and resume after checking them. I will not use sample readings as if they were collected from my system.
-
-## Running the scripts
-
-The Bash scripts can be run on Linux or WSL. The API example uses Python 3 and the standard library.
+Requirements: Bash on Linux or WSL, Python 3, and an internet connection for the API requests.
 
 ```bash
 bash ShellScripts/sysinfo.sh
-bash ShellScripts/backup.sh
+bash ShellScripts/test_capstone.sh
 python3 API/fetch_api_data.py
 ```
 
-See each folder's notes for instructions and requirements.
+The backup script takes a source directory and a destination directory:
+
+```bash
+bash ShellScripts/backup.sh ./my-folder ./backups
+```
+
+## Evidence still to add
+
+The Linux system profile and terminal output must be collected from the computer used for the practical. Add the genuine screenshots and a current resume PDF before final submission. The checklist in `Portfolio/submission_checklist.md` tracks these remaining steps.
+
+Do not use sample readings or another student's screenshots as personal evidence.
