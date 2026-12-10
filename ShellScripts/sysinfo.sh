@@ -16,7 +16,7 @@ echo "========================================"
 
 if command -v lscpu >/dev/null 2>&1; then
     cpu_model=$(lscpu | awk -F: '/^Model name:/ {sub(/^[ \t]+/, "", $2); print $2; exit}')
-    cpu_cores=$(lscpu | awk -F: '/^CPU\(s\):/ {sub(/^[ \t]+/, "", $2); print $2; exit}')
+    cpu_cores=$(lscpu | awk -F: '/^Core(s) per socket:/ {gsub(/^[ \t]+/, "", $2); cores=$2} /^Socket(s):/ {gsub(/^[ \t]+/, "", $2); sockets=$2} END {if (cores && sockets) print cores * sockets; else print "Not available"}')
     echo "CPU Model: ${cpu_model:-Not available}"
     echo "Number of CPU cores: ${cpu_cores:-Not available}"
 else
