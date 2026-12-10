@@ -26,11 +26,18 @@
 
 ## Semester 3 onwards — Specialisation
 
-**Chosen track: To be confirmed before final submission.**
+**Chosen track: Full-Stack Development.**
 
-The capstone asks me to choose one track: Full-Stack, Data Science, Cybersecurity or DevOps. I will select the track based on the subjects I enjoy and the projects I complete during Semesters 1 and 2.
+I want to learn how to build complete web applications, from the user interface to the server and database.
 
-After choosing, I will add semester-wise topics, practical projects and a relevant certification for that track.
+- **Semester 3:** JavaScript in depth, responsive layouts, React fundamentals and working with APIs.
+- **Semester 4:** Backend development with Node.js and Express, REST APIs, authentication basics and SQL/MongoDB fundamentals.
+- **Semester 5:** Build and deploy a full-stack project with frontend, backend and database integration; learn testing and basic security practices.
+- **Semester 6 onwards:** Improve deployment skills, practise data structures and algorithms, and build a stronger project portfolio.
+
+**Certification plan:** Continue with the freeCodeCamp Responsive Web Design Certification, then work towards a JavaScript or full-stack web development certification after building the fundamentals.
+
+I will update this plan as I complete each topic and project.
 
 ## Review
 
